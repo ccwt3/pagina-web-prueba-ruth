@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segunda Vida Digital · Dona tu laptop o disco en desuso</title>
+<style>
+  :root {
+    --ink: #233E3B; --teal: #426C64; --sage: #EAF0EC;
+    --slate: #536674; --mist: #F1F3F4; --muted: #5E6668;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: #fff;
+    font: 17px/1.55 system-ui, "DejaVu Sans", "Segoe UI", Arial, sans-serif;
+  }
+  a { color: var(--teal); }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .salto { position: absolute; left: -999px; }
+  .salto:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+  .contenedor { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Encabezado */
+  header { border-bottom: 1px solid #d5ddd8; background: #fff; }
+  header .contenedor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-top: .7rem; padding-bottom: .7rem; }
+  .marca { display: flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+  .marca svg { width: 44px; height: 44px; }
+  nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+  nav a { color: var(--slate); text-decoration: none; padding: .2rem 0; }
+  nav a:hover { color: var(--teal); text-decoration: underline; }
+
+  /* Héroe */
+  .heroe { background: var(--sage); padding: 3.5rem 0; }
+  .heroe .contenedor { display: flex; align-items: center; gap: 2.5rem; }
+  .heroe svg { flex: 0 0 200px; width: 200px; height: 200px; }
+  .heroe h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 .4rem; }
+  .heroe h1 span { color: var(--teal); }
+  .lema { font-size: 1.3rem; color: var(--slate); margin: 0 0 1rem; }
+  .heroe p.intro { max-width: 36rem; margin: 0 0 1.5rem; }
+  .boton { display: inline-block; background: var(--teal); color: #fff; border: 2px solid var(--teal); border-radius: 6px; padding: .65rem 1.2rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .boton:hover { background: var(--ink); border-color: var(--ink); }
+  .boton.secundario { background: transparent; color: var(--teal); }
+  .boton.secundario:hover { background: #fff; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+  /* Secciones */
+  section { padding: 3rem 0; }
+  section:nth-of-type(odd):not(.heroe) { background: var(--mist); }
+  h2 { font-size: 1.75rem; margin: 0 0 .5rem; }
+  h3 { font-size: 1.1rem; margin: 0 0 .3rem; }
+  .bajada { color: var(--muted); margin: 0 0 1.5rem; max-width: 44rem; }
+  .pasos { list-style: none; counter-reset: paso; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+  .pasos li { counter-increment: paso; border-top: 4px solid var(--teal); padding-top: .6rem; }
+  .pasos li::before { content: counter(paso); display: inline-block; width: 2rem; height: 2rem; line-height: 2rem; text-align: center; border-radius: 50%; background: var(--sage); color: var(--teal); font-weight: 700; margin-bottom: .4rem; }
+  .pasos p, .columnas p { margin: 0; color: var(--muted); }
+  .columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem 2rem; }
+  .columnas ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .aviso { border-left: 5px solid var(--slate); background: var(--sage); padding: .9rem 1.1rem; margin-top: 1.5rem; }
+  .aviso strong { color: var(--ink); }
+  .etiqueta { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--slate); background: #fff; border: 1px solid var(--slate); border-radius: 999px; padding: .05rem .6rem; vertical-align: middle; }
+  dl.lugar { margin: 0; }
+  dl.lugar dt { font-weight: 700; margin-top: .8rem; }
+  dl.lugar dd { margin: .1rem 0 0; }
+
+  /* Formularios */
+  form .fila { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; }
+  label { display: block; font-weight: 600; margin-bottom: .25rem; }
+  input[type=text], input[type=email], select { font: inherit; color: var(--ink); padding: .55rem .7rem; border: 1px solid var(--slate); border-radius: 6px; background: #fff; width: 100%; max-width: 22rem; }
+  .campo { margin-bottom: 1rem; }
+  .check { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; }
+  .check input { width: 1.1rem; height: 1.1rem; margin-top: .25rem; }
+  code { white-space: nowrap; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  .ayuda { font-size: .9rem; color: var(--muted); margin: .3rem 0 0; }
+  .resultado { margin-top: 1.2rem; }
+  .resultado:empty { display: none; }
+  .tarjeta { background: #fff; border: 1px solid #cfd8d3; border-left: 5px solid var(--teal); border-radius: 6px; padding: 1rem 1.2rem; max-width: 34rem; }
+  .tarjeta.error { border-left-color: var(--slate); }
+  .tarjeta dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: .6rem 0 0; }
+  .tarjeta dt { color: var(--muted); }
+  .tarjeta dd { margin: 0; font-weight: 600; }
+  .tarjeta p { margin: .3rem 0 0; }
+
+  /* Impacto */
+  .contadores { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+  .contadores li { background: #fff; border: 1px solid #cfd8d3; border-radius: 6px; padding: 1rem; }
+  .contadores strong { display: block; font-size: 2.4rem; line-height: 1.1; color: var(--teal); }
+  .contadores span { color: var(--muted); }
+
+  footer { background: var(--ink); color: #fff; padding: 1.5rem 0; font-size: .95rem; }
+  footer p { margin: 0; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .heroe { padding: 2rem 0; }
+    .heroe .contenedor { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .heroe svg { width: 110px; height: 110px; flex-basis: auto; }
+    .heroe h1 { font-size: 2rem; }
+    .lema { font-size: 1.1rem; }
+    section { padding: 2.2rem 0; }
+    nav ul { gap: .1rem .9rem; }
+  }
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header>
+  <div class="contenedor">
+    <a class="marca" href="#inicio">
+      <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+        <g id="arco">
+          <path d="M34.5 74 A108 108 0 0 1 229.5 91.1" fill="none" stroke="#426C64" stroke-width="14"/>
+          <path d="M242.7 86.3 L235.7 108 L216.3 95.9 Z" fill="#426C64" stroke="#426C64" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <use href="#arco" transform="rotate(180 128 128)"/>
+        <rect x="82" y="88" width="92" height="62" rx="7" fill="#EAF0EC" stroke="#233E3B" stroke-width="9"/>
+        <path d="M68 166 H188" stroke="#233E3B" stroke-width="9" stroke-linecap="round"/>
+        <path d="M128 138 C108 128 110 108 128 100 C146 108 148 128 128 138 Z" fill="#426C64"/>
+        <path d="M128 136 V114" stroke="#EAF0EC" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      Segunda Vida Digital
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#que-recibimos">Qué recibimos</a></li>
+        <li><a href="#tus-datos">Tus datos</a></li>
+        <li><a href="#donde">Dónde y cuándo</a></li>
+        <li><a href="#folio">Consulta tu folio</a></li>
+        <li><a href="#impacto">Impacto</a></li>
+        <li><a href="#donar">Donar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="heroe" id="inicio">
+    <div class="contenedor">
+      <!-- Mismo logotipo; el id del arco se renombra para no duplicarlo. -->
+      <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+        <g id="arco-heroe">
+          <path d="M34.5 74 A108 108 0 0 1 229.5 91.1" fill="none" stroke="#426C64" stroke-width="14"/>
+          <path d="M242.7 86.3 L235.7 108 L216.3 95.9 Z" fill="#426C64" stroke="#426C64" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <use href="#arco-heroe" transform="rotate(180 128 128)"/>
+        <rect x="82" y="88" width="92" height="62" rx="7" fill="#fff" stroke="#233E3B" stroke-width="9"/>
+        <path d="M68 166 H188" stroke="#233E3B" stroke-width="9" stroke-linecap="round"/>
+        <path d="M128 138 C108 128 110 108 128 100 C146 108 148 128 128 138 Z" fill="#426C64"/>
+        <path d="M128 136 V114" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Segunda Vida <span>Digital</span></h1>
+        <p class="lema">«Tu equipo en desuso, el laboratorio de alguien más.»</p>
+        <p class="intro">Recibimos laptops y discos duros que ya no usas, borramos tu información de forma segura y los convertimos en servidores para una biblioteca digital y un laboratorio de prácticas con Linux y SSH. Lo que no sirve se desarma o va a un gestor autorizado.</p>
+        <div class="acciones">
+          <a class="boton" href="#donar">Quiero donar</a>
+          <a class="boton secundario" href="#folio">Consultar mi folio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" aria-labelledby="t-como">
+    <div class="contenedor">
+      <h2 id="t-como">Cómo funciona</h2>
+      <p class="bajada">Donar toma unos minutos. Esto es lo que pasa con tu equipo.</p>
+      <ol class="pasos">
+        <li><h3>Lo entregas</h3><p>Llevas tu laptop o disco al punto de acopio en el horario de recepción.</p></li>
+        <li><h3>Recibes un folio</h3><p>Te damos un folio <code>SVD-AAAA-NNNN</code> para seguir tu equipo en esta página.</p></li>
+        <li><h3>Borramos tus datos</h3><p>Antes de cualquier otra cosa, el disco se borra de forma segura o se destruye.</p></li>
+        <li><h3>Te damos comprobante</h3><p>Si lo pides, recibes un comprobante de borrado con folio, método, fecha y responsable.</p></li>
+        <li><h3>Segunda vida</h3><p>Tu equipo se vuelve servidor; si no tiene arreglo, se desarma o se recicla con un gestor autorizado.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="que-recibimos" aria-labelledby="t-recibimos">
+    <div class="contenedor">
+      <h2 id="t-recibimos">Qué recibimos y qué no</h2>
+      <p class="bajada">No importa si ya no enciende: muchas piezas todavía sirven.</p>
+      <div class="columnas">
+        <div>
+          <h3>Sí recibimos</h3>
+          <ul>
+            <li>Laptops, con o sin cargador.</li>
+            <li>Discos duros mecánicos (HDD).</li>
+            <li>Unidades de estado sólido (SSD).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>No recibimos</h3>
+          <ul>
+            <li>Celulares.</li>
+            <li>Monitores.</li>
+            <li>Impresoras.</li>
+            <li>Pilas sueltas ni baterías infladas por separado.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="aviso"><strong>Baterías infladas.</strong> Si la batería de tu laptop está inflada o dañada, avísanos al entregarla. Una batería de litio dañada puede provocar un incendio: la separamos de inmediato, la guardamos en un recipiente no inflamable y la entregamos al gestor autorizado.</p>
+    </div>
+  </section>
+
+  <section id="tus-datos" aria-labelledby="t-datos">
+    <div class="contenedor">
+      <h2 id="t-datos">Tus datos están seguros</h2>
+      <p class="bajada">Un disco conserva tus fotos, contraseñas y documentos aunque el equipo ya no encienda. Nuestra regla: <strong>ningún disco sale del programa sin borrado verificado o destrucción física.</strong></p>
+      <div class="columnas">
+        <div><h3>Discos duros (HDD)</h3><p>Sobrescribimos todo el disco y verificamos el resultado.</p></div>
+        <div><h3>Unidades SSD</h3><p>Usamos el borrado por firmware del fabricante, porque en un SSD sobrescribir no es confiable.</p></div>
+        <div><h3>Si el borrado falla</h3><p>Si el disco no responde o el borrado no se puede verificar, lo destruimos físicamente y lo entregamos al gestor.</p></div>
+      </div>
+      <p class="aviso"><strong>Comprobante de borrado.</strong> Si lo pides, te entregamos un comprobante con el folio de tu equipo, el método que usamos, la fecha y la persona responsable.</p>
+    </div>
+  </section>
+
+  <section id="donde" aria-labelledby="t-donde">
+    <div class="contenedor">
+      <h2 id="t-donde">Dónde y cuándo</h2>
+      <p class="bajada">El lugar y el horario son una propuesta del equipo.</p>
+      <dl class="lugar">
+        <dt>Punto de acopio <span class="etiqueta">Propuesta</span></dt>
+        <dd>Edificio 5 o salón designado del ITSPR (propuesta).</dd>
+        <dt>Horario <span class="etiqueta">Propuesta</span></dt>
+        <dd>Martes y jueves de 12:00 a 14:00 (propuesta).</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="folio" aria-labelledby="t-folio">
+    <div class="contenedor">
+      <h2 id="t-folio">Consulta tu folio</h2>
+      <p class="bajada">Escribe el folio que te dimos para ver en qué etapa va tu equipo. La consulta nunca muestra datos de quien lo donó.</p>
+      <form id="form-folio" novalidate>
+        <label for="campo-folio">Folio</label>
+        <div class="fila">
+          <input type="text" id="campo-folio" name="folio" placeholder="SVD-2027-0001" autocomplete="off" spellcheck="false" aria-describedby="ayuda-folio">
+          <button class="boton" type="submit">Consultar</button>
+        </div>
+        <p class="ayuda" id="ayuda-folio">Formato SVD-AAAA-NNNN.</p>
+      </form>
+      <div class="resultado" id="resultado-folio" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="impacto" aria-labelledby="t-impacto">
+    <div class="contenedor">
+      <h2 id="t-impacto">Impacto</h2>
+      <p class="bajada">Calculado a partir de los registros del programa.</p>
+      <ul class="contadores">
+        <li><strong id="c-recibidos">0</strong><span>equipos recibidos</span></li>
+        <li><strong id="c-servicio">0</strong><span>en servicio</span></li>
+        <li><strong id="c-borrados">0</strong><span>con borrado verificado o destruidos</span></li>
+        <li><strong id="c-gestor">0</strong><span>entregados al gestor</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="donar" aria-labelledby="t-donar">
+    <div class="contenedor">
+      <h2 id="t-donar">Avisar que voy a donar</h2>
+      <p class="bajada">Cuéntanos qué vas a traer. Tu nombre y correo solo hacen falta si quieres comprobante de borrado.</p>
+      <form id="form-donar">
+        <div class="campo">
+          <label for="d-tipo">Tipo de equipo</label>
+          <select id="d-tipo" name="tipo" required>
+            <option value="laptop">Laptop</option>
+            <option value="hdd">Disco duro (HDD)</option>
+            <option value="ssd">Unidad de estado sólido (SSD)</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="d-donante">Soy</label>
+          <select id="d-donante" name="donante_tipo" required>
+            <option value="estudiante">Estudiante</option>
+            <option value="docente">Docente</option>
+            <option value="administrativo">Personal administrativo</option>
+            <option value="externo">Persona externa</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label class="check"><input type="checkbox" id="d-comprobante" name="comprobante"> Quiero comprobante de borrado</label>
+        </div>
+        <div id="datos-comprobante" hidden>
+          <div class="campo">
+            <label for="d-nombre">Nombre o matrícula (opcional)</label>
+            <input type="text" id="d-nombre" name="nombre" autocomplete="name" disabled>
+          </div>
+          <div class="campo">
+            <label for="d-correo">Correo (opcional)</label>
+            <input type="email" id="d-correo" name="correo" autocomplete="email" disabled>
+          </div>
+        </div>
+        <p class="ayuda">Aviso de privacidad (por elaborar). Tus datos solo se usarían para emitir el comprobante y nunca aparecerían en esta página.</p>
+        <p><button class="boton" type="submit">Avisar</button></p>
+      </form>
+      <div class="resultado" id="resultado-donar" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p>Prototipo académico. Equipo 1, 3.º B, Desarrollo Sustentable, ITSPR.</p>
+  </div>
+</footer>
+
+<script>
+// <logica> Datos y funciones puras (sin document ni window); se prueban con node.
+// Solo los campos públicos de los seis registros de ejemplo: ningún dato del donante.
+var REGISTROS = [
+  { folio: "SVD-2027-0001", tipo: "laptop", fecha_recepcion: "2027-02-09", metodo_borrado: "sobrescritura",      fecha_borrado: "2027-02-11", estado: "en_servicio",      uso: "biblioteca_digital" },
+  { folio: "SVD-2027-0002", tipo: "laptop", fecha_recepcion: "2027-02-09", metodo_borrado: "borrado_firmware",   fecha_borrado: "2027-02-11", estado: "en_servicio",      uso: "laboratorio_ssh" },
+  { folio: "SVD-2027-0003", tipo: "hdd",    fecha_recepcion: "2027-02-16", metodo_borrado: "sobrescritura",      fecha_borrado: "2027-02-17", estado: "en_servicio",      uso: "biblioteca_digital" },
+  { folio: "SVD-2027-0004", tipo: "laptop", fecha_recepcion: "2027-02-16", metodo_borrado: "sobrescritura",      fecha_borrado: "2027-02-18", estado: "en_despiece",      uso: null },
+  { folio: "SVD-2027-0005", tipo: "laptop", fecha_recepcion: "2027-02-23", metodo_borrado: "destruccion_fisica", fecha_borrado: "2027-02-24", estado: "entregado_gestor", uso: null },
+  { folio: "SVD-2027-0006", tipo: "hdd",    fecha_recepcion: "2027-02-23", metodo_borrado: null,                 fecha_borrado: null,         estado: "en_diagnostico",   uso: null }
+];
+
+var TIPOS = { laptop: "Laptop", hdd: "Disco duro (HDD)", ssd: "Unidad de estado sólido (SSD)" };
+var METODOS = { sobrescritura: "Sobrescritura verificada", borrado_firmware: "Borrado por firmware", destruccion_fisica: "Destrucción física", no_aplica: "No aplica" };
+var USOS = { biblioteca_digital: "Biblioteca digital", laboratorio_ssh: "Laboratorio de prácticas Linux/SSH" };
+var ESTADOS = {
+  recibido:         { etiqueta: "Recibido",            texto: "Tu equipo ya está registrado y espera su diagnóstico." },
+  en_diagnostico:   { etiqueta: "En diagnóstico",      texto: "Tu equipo sigue en diagnóstico: lo estamos probando para decidir su destino." },
+  borrado:          { etiqueta: "Datos borrados",      texto: "Tu información ya fue borrada de forma segura." },
+  en_reparacion:    { etiqueta: "En reparación",       texto: "Tu equipo se está reparando para volver a servir." },
+  en_servicio:      { etiqueta: "En servicio",         texto: "Tu equipo ya trabaja como servidor en su segunda vida." },
+  retirado:         { etiqueta: "Retirado",            texto: "Tu equipo terminó su segunda vida y salió de servicio." },
+  en_despiece:      { etiqueta: "En despiece",         texto: "Tu equipo no tenía reparación; recuperamos sus piezas útiles para reparar otros." },
+  entregado_gestor: { etiqueta: "Entregado al gestor", texto: "Tu equipo se entregó a un gestor autorizado para su reciclaje responsable." }
+};
+var METODOS_REALES = ["sobrescritura", "borrado_firmware", "destruccion_fisica"];
+var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+// "2027-02-09" -> "9 de febrero de 2027" (sin Date, para no desfasar por zona horaria).
+function fechaLegible(iso) {
+  var p = iso.split("-");
+  return Number(p[2]) + " de " + MESES[Number(p[1]) - 1] + " de " + p[0];
+}
+
+// Devuelve { error: "formato" }, { error: "no_encontrado", folio } o { registro }.
+function consultarFolio(texto) {
+  var folio = String(texto).trim().toUpperCase();
+  if (!/^SVD-\d{4}-\d{4}$/.test(folio)) return { error: "formato" };
+  for (var i = 0; i < REGISTROS.length; i++) {
+    if (REGISTROS[i].folio === folio) return { registro: REGISTROS[i] };
+  }
+  return { error: "no_encontrado", folio: folio };
+}
+
+// Filas {dt, dd} que se muestran al público; solo incluye lo que existe.
+function filasPublicas(r) {
+  var filas = [
+    { dt: "Folio", dd: r.folio },
+    { dt: "Tipo", dd: TIPOS[r.tipo] },
+    { dt: "Recibido el", dd: fechaLegible(r.fecha_recepcion) },
+    { dt: "Estado", dd: ESTADOS[r.estado].etiqueta }
+  ];
+  if (r.fecha_borrado) filas.push({ dt: "Borrado", dd: METODOS[r.metodo_borrado] + ", " + fechaLegible(r.fecha_borrado) });
+  if (r.estado === "en_servicio" && r.uso) filas.push({ dt: "Uso", dd: USOS[r.uso] });
+  return filas;
+}
+
+function contadores(registros) {
+  var c = { recibidos: registros.length, servicio: 0, borrados: 0, gestor: 0 };
+  registros.forEach(function (r) {
+    if (r.estado === "en_servicio") c.servicio++;
+    if (METODOS_REALES.indexOf(r.metodo_borrado) !== -1) c.borrados++;
+    if (r.estado === "entregado_gestor") c.gestor++;
+  });
+  return c;
+}
+// </logica>
+
+// Interfaz
+(function () {
+  function tarjeta(clase, titulo, cuerpo) {
+    var div = document.createElement("div");
+    div.className = "tarjeta" + (clase ? " " + clase : "");
+    var h = document.createElement("h3");
+    h.textContent = titulo;
+    div.appendChild(h);
+    cuerpo(div);
+    return div;
+  }
+  function parrafo(padre, texto) {
+    var p = document.createElement("p");
+    p.textContent = texto;
+    padre.appendChild(p);
+  }
+
+  var salida = document.getElementById("resultado-folio");
+  document.getElementById("form-folio").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var res = consultarFolio(document.getElementById("campo-folio").value);
+    var nodo;
+    if (res.error === "formato") {
+      nodo = tarjeta("error", "Folio con formato incorrecto", function (d) {
+        parrafo(d, "Escríbelo con el formato SVD-AAAA-NNNN.");
+      });
+    } else if (res.error === "no_encontrado") {
+      nodo = tarjeta("error", "No encontramos ese folio", function (d) {
+        parrafo(d, "No hay ningún equipo con el folio " + res.folio + ". Revisa que esté bien escrito.");
+      });
+    } else {
+      var r = res.registro;
+      nodo = tarjeta("", ESTADOS[r.estado].etiqueta, function (d) {
+        parrafo(d, ESTADOS[r.estado].texto);
+        var dl = document.createElement("dl");
+        filasPublicas(r).forEach(function (f) {
+          var dt = document.createElement("dt"); dt.textContent = f.dt;
+          var dd = document.createElement("dd"); dd.textContent = f.dd;
+          dl.appendChild(dt); dl.appendChild(dd);
+        });
+        d.appendChild(dl);
+      });
+    }
+    salida.replaceChildren(nodo);
+  });
+
+  var c = contadores(REGISTROS);
+  document.getElementById("c-recibidos").textContent = c.recibidos;
+  document.getElementById("c-servicio").textContent = c.servicio;
+  document.getElementById("c-borrados").textContent = c.borrados;
+  document.getElementById("c-gestor").textContent = c.gestor;
+
+  var check = document.getElementById("d-comprobante");
+  var bloque = document.getElementById("datos-comprobante");
+  check.addEventListener("change", function () {
+    bloque.hidden = !check.checked;
+    bloque.querySelectorAll("input").forEach(function (i) { i.disabled = !check.checked; });
+  });
+
+  document.getElementById("form-donar").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("resultado-donar").replaceChildren(
+      tarjeta("", "Gracias por avisar", function (d) {
+        parrafo(d, "Esto es un prototipo: no se envió ni se guardó ningún dato. Cuando el programa opere, este aviso nos ayudará a preparar la recepción de tu equipo.");
+      })
+    );
+  });
+})();
+</script>
+</body>
+</html>
